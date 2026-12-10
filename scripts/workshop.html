@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7fc">
+  <title>Oficina de leitura | Companion Lab</title>
+  <!-- WORKSHOP_STYLES -->
+</head>
+<body class="workshop-page">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="#main"><span class="brand-icon" aria-hidden="true"></span><span>Companion Lab<small>CIN0055 · UFPE</small></span></a>
+      <a class="text-link header-action" href="#main">Início</a>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section class="hero workshop-hero" aria-labelledby="workshop-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Oficina de leitura</p>
+        <h1 id="workshop-title">O que cabe num “ok”?</h1>
+        <p class="lede">Uma mensagem curta pode deixar muita coisa no ar. Veja como duas respostas podem acolher o que você sentiu ou ajudar a pensar no que ainda falta saber.</p>
+        <div class="hero-actions"><a class="button" href="#cases">Escolher por onde começar <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <div class="hero-art"><img src="./assets/conversations.webp" width="800" height="800" alt="Dois balões de fala, um lilás e um amarelo, se encontram em torno de um prisma."></div>
+    </section>
+    <section id="cases" aria-labelledby="case-title">
+      <h2 id="case-title" tabindex="-1">Escolha uma situação</h2>
+      <div id="workshop-interactive" hidden>
+        <p class="workshop-note">Você vai ler falas fictícias preparadas para a leitura que escolher. Suas escolhas ficam nesta aba, se o navegador permitir. A oficina funciona sem chamadas de IA e sem enviar dados.</p>
+        <div id="case-choices" class="case-choices" role="group" aria-label="Situações da oficina"></div>
+        <div id="demo-stage" data-avatar-a="./assets/companion-a.webp" data-avatar-b="./assets/companion-b.webp"></div>
+        <div class="workshop-tools"><button id="clear-workshop" class="button-text" type="button">Limpar meu progresso na oficina</button></div>
+        <p id="workshop-status" class="sr-only" role="status"></p>
+      </div>
+      <div id="workshop-fallback">
+        <p class="workshop-note">Abra um caso e escolha uma leitura para ver as falas preparadas de A e B. Para anotar, marcar e baixar as falas, abra o HTML em um navegador com JavaScript.</p>
+<!-- WORKSHOP_FALLBACK -->
+      </div>
+    </section>
+  </main>
+  <article id="workshop-print" aria-label="Resumo da oficina"></article>
+  <footer class="site-footer"><span>Companion Lab</span><span>Projeto de José Luiz da Silva Neto · CIn/UFPE</span></footer>
+  <script id="cases-data" type="application/json"><!-- WORKSHOP_CASES --></script>
+  <!-- WORKSHOP_SCRIPTS -->
+</body>
+</html>

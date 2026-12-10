@@ -8,6 +8,11 @@ import { launch, id, pause } from './helpers.mjs';
 test('Gemini simulado: consentimento, 4 trocas por rodada, histórico, repetição e CSV',async()=>{
  const app=await launch();
  try{
+  const workshop=await fetch(app.base+'/demo.html');
+  assert.equal(workshop.status,200);
+  assert.match(workshop.headers.get('content-type'),/text\/html/);
+  assert.match(await workshop.text(),/id="cases-data"/);
+
   assert.equal((await app.post('/api/start',{consent:false})).status,400);
   const cfg=await (await fetch(app.base+'/api/config')).json();
   assert.equal(cfg.maxMessages,4);assert.equal(cfg.provider,'gemini');assert.equal(cfg.chatTimeoutMs,10250);

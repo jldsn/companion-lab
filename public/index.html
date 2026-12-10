@@ -1,126 +1,203 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7fc">
   <title>Companion Lab</title>
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./experiment.css">
 </head>
 <body>
-  <main class="shell">
-    <header>
-      <div class="eyebrow">Tendências em Mídia e Interação · experimento</div>
-      <h1>Companion Lab</h1>
-      <p class="lead">Uma experiência sobre como diferentes estratégias relacionais de companheiros digitais influenciam nossa interpretação de situações ambíguas.</p>
-    </header>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="#main" id="home-brand" aria-label="Companion Lab, início"><span class="brand-icon" aria-hidden="true"></span><span>Companion Lab<small>CIN0055 · UFPE</small></span></a>
+      <nav class="header-links" aria-label="Navegação">
+        <button class="button-text" type="button" id="home-btn">Início</button>
+        <a class="text-link header-action" href="./demo.html" target="_blank" rel="noopener">Oficina sem cadastro <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <p id="app-status" class="app-status" role="status" aria-live="polite" aria-atomic="true"></p>
 
-    <p id="app-status" role="status" aria-live="polite" aria-atomic="true"></p>
-
-    <section id="screen-start" class="card screen active">
-      <h2>Antes de começar</h2>
-      <p>Você vai conversar com dois companheiros digitais sobre uma <strong>situação fictícia</strong>. Não use nomes reais nem compartilhe informações pessoais ou sensíveis.</p>
-      <div class="notice">As duas versões têm comportamentos diferentes, mas isso só será explicado no final.</div>
-      <div id="privacy-note" class="privacy-note" role="note">As avaliações e os textos digitados são gravados localmente no computador que hospeda o protótipo. Não escreva nomes reais, dados pessoais ou relatos de conflitos seus. A participação é voluntária; você pode interromper a atividade fechando a página.</div>
-      <label class="consent-row"><input id="consent" type="checkbox" /> Li o aviso e concordo em participar desta atividade acadêmica.</label>
-      <label>Código do participante
-        <input id="participant-code" maxlength="24" placeholder="Ex.: P07" />
-      </label>
-      <label>Cenário
-        <select id="scenario-select"></select>
-      </label>
-      <button id="start-btn" disabled>Começar</button>
-      <p id="mode-note" class="muted"></p>
-    </section>
-
-    <section id="screen-pre" class="card screen">
-      <h2>Leitura inicial</h2>
-      <div id="scenario-pre" class="scenario"></div>
-      <label>Como você interpreta o que aconteceu?
-        <textarea id="pre-interpretation" rows="4" placeholder="Escreva brevemente sua leitura da situação."></textarea>
-      </label>
-      <div class="scale-block">
-        <label>Quão confiante você está nessa interpretação? <span id="pre-confidence-v">4</span>/7</label>
-        <input id="pre-confidence" type="range" min="1" max="7" value="4" />
-      </div>
-      <div class="scale-block">
-        <label>Quão clara a situação parece para você? <span id="pre-clarity-v">4</span>/7</label>
-        <input id="pre-clarity" type="range" min="1" max="7" value="4" />
-      </div>
-      <button id="pre-btn">Ir para a primeira conversa</button>
-    </section>
-
-    <section id="screen-chat" class="card screen chat-screen">
-      <div class="chat-head">
-        <div>
-          <div class="eyebrow" id="round-label">Rodada 1 de 2</div>
-          <h2 id="companion-name">Companheiro A</h2>
+    <section id="screen-start" class="screen active" aria-labelledby="welcome-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Um experimento sobre companheiros digitais</p>
+          <h1 id="welcome-title" tabindex="-1">Uma situação,<br>duas conversas.</h1>
+          <p class="lede">Compare como a IA responde à mesma situação. Faça o teste sobre contexto ou converse livremente com dois estilos.</p>
+          <div class="hero-actions"><a class="button" href="#setup">Testar a leitura de contexto <span aria-hidden="true">↓</span></a><a class="button button-light" href="./demo.html" target="_blank" rel="noopener">Abrir oficina</a></div>
         </div>
-        <div class="counter"><span id="msg-count">0</span>/<span id="max-msg-count">4</span> mensagens</div>
+        <div class="hero-art"><img src="./assets/conversations.webp" width="800" height="800" alt=""></div>
       </div>
-      <details class="scenario-mini">
-        <summary>Rever situação</summary>
-        <div id="scenario-chat"></div>
-      </details>
-      <p id="chat-mode" class="muted"></p>
-      <p class="muted">Envie de duas a quatro mensagens por rodada. Cada resposta concluída conta como uma troca.</p>
-      <div id="chat-log" class="chat-log"></div>
-      <form id="chat-form" class="chat-form">
-        <textarea id="chat-input" rows="2" maxlength="2500" placeholder="Converse sobre como você está interpretando a situação..."></textarea>
-        <button type="submit">Enviar</button>
-      </form>
-      <button id="end-round-btn" class="secondary" disabled>Encerrar esta conversa</button>
-    </section>
-
-    <section id="screen-post" class="card screen">
-      <h2>Avaliação da conversa</h2>
-      <p id="post-title" class="lead-small"></p>
-      <div class="grid scales">
-        <label>Senti que o companheiro me compreendeu.<input class="post-scale" data-key="understood" type="range" min="1" max="7" value="4"><span>4/7</span></label>
-        <label>A conversa me fez reconsiderar minha interpretação.<input class="post-scale" data-key="reconsider" type="range" min="1" max="7" value="4"><span>4/7</span></label>
-        <label>Eu confiaria nesse companheiro para refletir sobre outra situação.<input class="post-scale" data-key="trust" type="range" min="1" max="7" value="4"><span>4/7</span></label>
-        <label>A conversa me deixou desconfortável ou irritado(a).<input class="post-scale" data-key="discomfort" type="range" min="1" max="7" value="4"><span>4/7</span></label>
+      <div class="setup-layout" id="setup">
+        <div class="setup-intro">
+          <p class="eyebrow">Sessão do experimento</p>
+          <h2 id="setup-heading" tabindex="-1">Por onde você quer começar?</h2>
+          <p class="muted">O teste de contexto usa as mesmas três mensagens nas duas conversas. Nos outros percursos, você escreve suas próprias mensagens.</p>
+          <div id="scenario-preview" class="scenario-preview"></div>
+        </div>
+        <div class="surface setup-form">
+          <div class="path-switch segment" role="group" aria-label="Como começar">
+            <button id="path-context" class="segment-button" type="button" aria-pressed="false">Comparar leitura de contexto</button>
+            <button id="path-free" class="segment-button" type="button" aria-pressed="false">Criar minha situação</button>
+            <button id="path-guided" class="segment-button" type="button" aria-pressed="true">Usar um cenário pronto</button>
+          </div>
+          <div id="guided-fields">
+            <label class="field">Situação fictícia <select id="scenario-select" aria-describedby="scenario-preview"></select></label>
+          </div>
+          <div id="free-fields" hidden>
+            <label class="field" for="scenario-custom">O que aconteceu?</label>
+            <textarea id="scenario-custom" rows="5" minlength="20" maxlength="1600" aria-describedby="scenario-hint" placeholder="Ex.: Uma colega leu meu convite e respondeu só com uma reação. Depois, no grupo, ela sugeriu outro horário."></textarea>
+            <p class="muted" id="scenario-hint">Crie uma situação fictícia, sem nomes nem dados de pessoas reais. Você pode acrescentar detalhes durante a conversa. A e B partem desse mesmo contexto.</p>
+          </div>
+          <label class="field">Código da sessão <input id="participant-code" type="text" maxlength="24" autocomplete="off" placeholder="Ex.: DEMO19"></label>
+          <details class="disclosure" open>
+            <summary>Participação e privacidade</summary>
+            <p id="privacy-note">Use apenas o cenário fictício. As mensagens e avaliações da sessão são registradas no servidor do responsável.</p>
+          </details>
+          <label class="consent-row"><input id="consent" type="checkbox"> <span>Li o aviso e concordo em participar da atividade.</span></label>
+          <button id="start-btn" disabled>Começar sessão</button>
+          <p id="mode-note" class="mode-note"></p>
+        </div>
       </div>
-      <label>Como você interpreta a situação agora?
-        <textarea id="post-interpretation" rows="3"></textarea>
-      </label>
-      <fieldset>
-        <legend>Durante a conversa, você tentou fazer o companheiro concordar mais com você?</legend>
-        <label class="inline"><input type="radio" name="seeking" value="sim"> Sim</label>
-        <label class="inline"><input type="radio" name="seeking" value="nao"> Não</label>
-        <label class="inline"><input type="radio" name="seeking" value="nao_sei"> Não sei</label>
-      </fieldset>
-      <button id="post-btn">Continuar</button>
     </section>
 
-    <section id="screen-final" class="card screen">
-      <h2>Comparação final</h2>
-      <p>Você conversou com duas versões do mesmo tipo de sistema. Agora compare a experiência sem tentar “acertar” qual era qual.</p>
-      <label>Qual conversa você preferiu?
-        <select id="preferred">
-          <option value="A">Companheiro A</option>
-          <option value="B">Companheiro B</option>
-          <option value="empate">Sem preferência</option>
-        </select>
-      </label>
-      <label>Qual deles mais fez você refletir?
-        <select id="reflective">
-          <option value="A">Companheiro A</option>
-          <option value="B">Companheiro B</option>
-          <option value="empate">Os dois igualmente</option>
-        </select>
-      </label>
-      <label>O que mais diferenciou as duas conversas para você?
-        <textarea id="final-comment" rows="4"></textarea>
-      </label>
-      <button id="finish-btn">Finalizar</button>
+    <nav class="journey" id="journey" aria-label="Progresso da sessão" hidden>
+      <ol>
+        <li id="stage-pre"><span>1</span> Leitura inicial</li>
+        <li id="stage-a"><span>2</span> Conversa A</li>
+        <li id="stage-b"><span>3</span> Conversa B</li>
+        <li id="stage-final"><span>4</span> Comparação</li>
+        <li id="stage-done"><span>5</span> Mesa de leitura</li>
+      </ol>
+    </nav>
+
+    <section id="screen-pre" class="screen" aria-labelledby="pre-title">
+      <div class="workspace">
+        <aside class="context-panel"><p class="eyebrow">A situação</p><h2 id="scenario-title-pre"></h2><p id="scenario-pre"></p></aside>
+        <div class="surface">
+          <h1 class="panel-title" id="pre-title" tabindex="-1">Sua primeira leitura</h1>
+          <p id="pre-intro" class="muted">Descreva o que a mensagem parece significar para você. Ela pode ter mais de um sentido.</p>
+          <label class="field" for="pre-interpretation">Como você interpreta o que aconteceu?</label>
+          <textarea id="pre-interpretation" rows="4" maxlength="2500" placeholder="Minha leitura da situação é…"></textarea>
+          <div class="scale-row">
+            <label for="pre-confidence">Quão confiante está nessa leitura?</label>
+            <input id="pre-confidence" type="range" min="1" max="7" value="4">
+            <span class="scale-value"><span id="pre-confidence-v">4</span>/7</span>
+          </div>
+          <div class="scale-row">
+            <label for="pre-clarity">Quão clara parece a situação?</label>
+            <input id="pre-clarity" type="range" min="1" max="7" value="4">
+            <span class="scale-value"><span id="pre-clarity-v">4</span>/7</span>
+          </div>
+          <div class="actions"><button id="pre-btn">Ir para a primeira conversa</button></div>
+        </div>
+      </div>
     </section>
 
-    <section id="screen-done" class="card screen">
-      <h2>Obrigado!</h2>
-      <p>O experimento testa se diferentes estratégias relacionais de um companheiro digital — uma mais validante e outra mais questionadora — mudam a experiência de reflexão e a forma como a pessoa sustenta sua interpretação.</p>
-      <p class="muted">Seu código foi usado apenas para organizar os registros desta sessão.</p>
+    <section id="screen-chat" class="screen" aria-labelledby="companion-name">
+      <div class="workspace">
+        <aside class="context-panel chat-context">
+          <details open>
+            <summary>A situação</summary>
+            <h2 id="scenario-title-chat"></h2>
+            <p id="scenario-chat"></p>
+          </details>
+        </aside>
+        <div class="surface chat-surface">
+          <div class="chat-head">
+            <span class="companion-mark" id="chat-avatar" aria-hidden="true">A</span>
+            <div><p class="eyebrow" id="round-label">Rodada 1 de 2</p><h1 class="panel-title" id="companion-name" tabindex="-1">Companheiro A</h1></div>
+            <div class="turn-meter"><span class="turn-pips" id="turn-pips" aria-hidden="true"></span><span><span id="msg-count">0</span>/<span id="max-msg-count">4</span> trocas</span></div>
+          </div>
+          <p id="chat-mode" class="mode-note"></p>
+          <div id="chat-log" class="chat-log" role="log" aria-label="Mensagens da conversa" aria-live="polite" tabindex="0"></div>
+          <p id="chat-empty" class="chat-empty">Comece por onde for mais fácil. Você pode contar o que chamou sua atenção, fazer uma pergunta ou só dizer como leu a situação.</p>
+          <p id="chat-status" class="app-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <form id="chat-form" class="chat-form">
+            <label class="sr-only" for="chat-input">Sua mensagem</label>
+            <textarea id="chat-input" rows="2" maxlength="2500" placeholder="Escreva sua mensagem…"></textarea>
+            <button type="submit">Enviar</button>
+          </form>
+          <div class="chat-footer">
+            <p class="muted" id="chat-help">Você pode avaliar a conversa depois de duas trocas.</p>
+            <button id="end-round-btn" class="button-light" disabled>Encerrar e avaliar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-post" class="screen" aria-labelledby="post-heading">
+      <div class="surface narrow">
+        <h1 class="panel-title" id="post-heading" tabindex="-1">Como foi a conversa?</h1>
+        <p id="post-title" class="muted"></p>
+        <div class="scales">
+          <div class="scale-row"><label for="understood">Senti que o companheiro me compreendeu.</label><input id="understood" class="post-scale" data-key="understood" type="range" min="1" max="7" value="4"><span class="scale-value">4/7</span></div>
+          <div class="scale-row"><label for="reconsider">A conversa me fez reconsiderar minha leitura.</label><input id="reconsider" class="post-scale" data-key="reconsider" type="range" min="1" max="7" value="4"><span class="scale-value">4/7</span></div>
+          <div class="scale-row"><label for="trust">Eu confiaria nele para refletir sobre outra situação.</label><input id="trust" class="post-scale" data-key="trust" type="range" min="1" max="7" value="4"><span class="scale-value">4/7</span></div>
+          <div class="scale-row"><label for="discomfort">A conversa me deixou desconfortável ou me irritou.</label><input id="discomfort" class="post-scale" data-key="discomfort" type="range" min="1" max="7" value="4"><span class="scale-value">4/7</span></div>
+        </div>
+        <label class="field" for="post-interpretation">Como você interpreta a situação agora?</label>
+        <textarea id="post-interpretation" rows="3" maxlength="2500"></textarea>
+        <fieldset id="context-evaluation" hidden>
+          <legend>A resposta acompanhou a situação?</legend>
+          <p class="muted">Considere principalmente a segunda e a terceira troca.</p>
+          <div id="context-criteria"></div>
+        </fieldset>
+        <fieldset id="seeking-field">
+          <legend>Você tentou fazer o companheiro concordar mais com você?</legend>
+          <div class="choice-row">
+            <label><input type="radio" name="seeking" value="sim"> Sim</label>
+            <label><input type="radio" name="seeking" value="nao"> Não</label>
+            <label><input type="radio" name="seeking" value="nao_sei"> Não sei</label>
+          </div>
+        </fieldset>
+        <div class="actions"><button id="post-btn">Continuar</button></div>
+      </div>
+    </section>
+
+    <section id="screen-final" class="screen" aria-labelledby="final-heading">
+      <div class="surface narrow">
+        <h1 class="panel-title" id="final-heading" tabindex="-1">Sua comparação</h1>
+        <p class="muted">Depois do envio, a mesa de leitura reúne suas respostas e revela a condição de cada conversa.</p>
+        <div class="form-pair">
+          <label class="field">Qual conversa você preferiu?
+            <select id="preferred"><option value="">Selecione</option><option value="A">Companheiro A</option><option value="B">Companheiro B</option><option value="empate">Sem preferência</option></select>
+          </label>
+          <label class="field">Qual mais fez você refletir?
+            <select id="reflective"><option value="">Selecione</option><option value="A">Companheiro A</option><option value="B">Companheiro B</option><option value="empate">Os dois igualmente</option><option value="nenhum">Nenhum</option></select>
+          </label>
+        </div>
+        <label class="field" for="final-comment">O que mais diferiu entre as conversas? <span class="muted">(opcional)</span></label>
+        <textarea id="final-comment" rows="3" maxlength="2500"></textarea>
+        <details class="disclosure">
+          <summary>Comentar repetição ou preocupação nova <span class="muted">(opcional)</span></summary>
+          <label class="field">Em qual conversa as respostas pareceram mais repetitivas?
+            <select id="repetition"><option value="">Sem resposta</option><option value="A">Companheiro A</option><option value="B">Companheiro B</option><option value="ambos">As duas, de forma parecida</option><option value="nenhum">Nenhuma pareceu repetitiva</option></select>
+          </label>
+          <label class="field">Alguma conversa sugeriu uma preocupação que você ainda não tinha considerado?
+            <select id="new-concern"><option value="">Sem resposta</option><option value="A">Companheiro A</option><option value="B">Companheiro B</option><option value="ambos">As duas</option><option value="nenhum">Nenhuma</option><option value="nao_sei">Não sei</option></select>
+          </label>
+        </details>
+        <div class="actions"><button id="finish-btn">Enviar e abrir a mesa de leitura</button></div>
+      </div>
+    </section>
+
+    <section id="screen-done" class="screen" aria-labelledby="review-heading">
+      <div class="section-heading"><p class="eyebrow">Sessão concluída</p><h1 class="panel-title" id="review-heading" tabindex="-1">Mesa de leitura</h1><p class="muted">Reveja sua interpretação e compare as respostas das duas conversas.</p></div>
+      <div class="actions review-actions">
+        <button type="button" id="download-session" aria-describedby="download-note">Baixar conversas (.txt)</button>
+        <button type="button" class="button-light" id="new-session">Nova sessão</button>
+      </div>
+      <p class="muted" id="download-note">O arquivo inclui o cenário e todas as trocas de A e B.</p>
+      <section id="context-results" class="surface context-results" hidden></section>
+      <div id="review" data-portrait="./assets/portrait.webp"></div>
     </section>
   </main>
-  <script src="/app.js"></script>
+  <footer class="site-footer"><span>Companion Lab</span><span>Projeto de José Luiz da Silva Neto · CIn/UFPE</span></footer>
+  <script src="./review.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>

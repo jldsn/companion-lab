@@ -24,7 +24,10 @@ class Element {
  set textContent(v){this._text=String(v);this.children=[];}
  set innerHTML(v){if(v!=='')throw Error('Only clearing HTML is simulated');this.children=[];this._text='';}
  appendChild(child){child.parentElement=this;this.children.push(child);return child;}
+ remove(){if(!this.parentElement)return;const siblings=this.parentElement.children;siblings.splice(siblings.indexOf(this),1);this.parentElement=null;}
  setAttribute(k,v){this.attrs[k]=String(v);}
+ getAttribute(k){return this.attrs[k]??null;}
+ select(){this.selectedText=this.value;}
  focus(){this.focused=true;}
  get nextElementSibling(){const peers=this.parentElement?.children||[];return peers[peers.indexOf(this)+1]||null;}
 }
@@ -37,7 +40,7 @@ function matches(el,selector){
  if(attr)return el.tagName===attr[1]&&el.attrs[attr[2]]===attr[3];
  return el.tagName===selector;
 }
-function parse(html){
+export function parse(html){
  const root=new Element('document');const stack=[root];
  for(const token of html.match(/<!--[\s\S]*?-->|<[^>]+>|[^<]+/g)||[]){
   if(token.startsWith('<!'))continue;
@@ -60,12 +63,45 @@ function parse(html){
   });
  }};
  document.querySelector=selector=>document.querySelectorAll(selector)[0]||null;
+ document.body=document.querySelector('body');
  return document;
 }
+
+export function captureDownloads(document) {
+ const downloads = [];
+ const createElement = document.createElement;
+ document.createElement = tag => {
+  const element = createElement(tag);
+  if (tag === 'a') element.click = () => {
+   const blob = blobs.get(element.href);
+   if (!blob) throw new Error('Arquivo indisponível para download');
+   downloads.push({ filename: element.download, blob });
+  };
+  return element;
+ };
+ const blobs = new Map();
+ let sequence = 0;
+ const url = {
+  createObjectURL(blob) {
+   const href = 'blob:teste/' + ++sequence;
+   blobs.set(href, blob);
+   return href;
+  },
+  revokeObjectURL(href) { blobs.delete(href); }
+ };
+ return { downloads, globals: { Blob, URL: url }, revokeLater: callback => callback() };
+}
+
 export async function interfaceFor(app, source = project){
  const document=parse(fs.readFileSync(path.join(source,'public/index.html'),'utf8'));
+ const {downloads, globals, revokeLater}=captureDownloads(document);
+ const confirmations=[];
+ let confirmationAllowed=true;
  let loseChat=false,loseFinish=false;
- const context=vm.createContext({document,window:{scrollTo(){}},crypto:{randomUUID},AbortController,console,
+ const window={scrollTo(){},setTimeout:revokeLater,
+  confirm(message){confirmations.push(message);return confirmationAllowed;}
+ };
+ const context=vm.createContext({document,window,...globals,crypto:{randomUUID},AbortController,console,
   TypeError,SyntaxError,Error,DOMException,setTimeout,clearTimeout,alert:()=>{},
   fetch:async(route,options)=>{
    const response=await fetch(app.base+route,options);
@@ -76,13 +112,14 @@ export async function interfaceFor(app, source = project){
    return response;
   }
  });
- vm.runInContext(fs.readFileSync(path.join(source,'public/app.js'),'utf8'),context);
+ for(const name of ['review.js','app.js']) vm.runInContext(fs.readFileSync(path.join(source,'public',name),'utf8'),context);
  for(let i=0;i<100&&document.querySelector('#start-btn').disabled;i++)await pause(5);
  if(document.querySelector('#start-btn').disabled)throw Error(document.querySelector('#app-status').textContent);
  const select=s=>document.querySelector(s);
  const click=async selector=>{const el=select(selector);if(el.disabled)throw Error('Button disabled: '+selector);await el.onclick();};
  const submit=()=>select('#chat-form').onsubmit({preventDefault(){}});
- return {select,click,submit,state:()=>vm.runInContext('state',context),
+ return {select,click,submit,downloads,confirmations,state:()=>vm.runInContext('state',context),
+  allowConfirmation:value=>{confirmationAllowed=value;},
   evaluate:code=>vm.runInContext(code,context),
   loseNextChat:()=>{loseChat=true;},loseNextFinish:()=>{loseFinish=true;}
  };

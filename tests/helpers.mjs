@@ -11,7 +11,7 @@ export const project = path.dirname(path.dirname(fileURLToPath(import.meta.url))
 export const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 export async function launch(mock = false, source = project) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'companion-test-'));
-  for (const file of ['server.mjs','export_csv.mjs','public']) fs.cpSync(path.join(source,file),path.join(dir,file),{recursive:true});
+  for (const file of ['server.mjs','context-experiment.mjs','export_csv.mjs','public','docs']) fs.cpSync(path.join(source,file),path.join(dir,file),{recursive:true});
   fs.copyFileSync(new URL('./provider-stub.mjs', import.meta.url),path.join(dir,'stub.mjs'));
   const reservation = net.createServer();
   reservation.listen(0,'127.0.0.1'); await once(reservation,'listening');

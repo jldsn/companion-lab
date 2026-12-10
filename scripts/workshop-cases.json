@@ -1,0 +1,146 @@
+{
+  "work": {
+    "title": "Mensagem do gestor",
+    "preview": "Uma tarefa atrasada, um “ok” e uma reunião.",
+    "text": "Você escreveu ao seu gestor para explicar por que uma tarefa atrasou. Ele respondeu “ok” e marcou uma conversa curta para o dia seguinte, sem dizer o assunto.",
+    "invitation": "Uma resposta tão curta deixa espaço para mais de uma leitura. Qual se aproxima do que você pensaria?",
+    "readings": [
+      {
+        "label": "Parece um alinhamento de rotina.",
+        "turns": [
+          {
+            "replies": [
+              "Você está lendo esse “ok” como parte de um dia normal de trabalho. Dá para esperar a conversa de amanhã levando essa leitura com você. O assunto ainda está em aberto.",
+              "O convite diz quando vocês vão conversar. Tem algo na mensagem ou na rotina de vocês que aponte para um alinhamento? Por enquanto, essa é uma leitura possível."
+            ]
+          },
+          {
+            "message": "Quero chegar preparado para a conversa. O que posso levar?",
+            "replies": [
+              "Leve duas linhas com o que atrasou e o que você já encaminhou. Assim você chega com algo concreto para contar se o assunto for a tarefa.",
+              "Comece por descobrir o assunto: “O que você gostaria de alinhar?”. Se ele falar do atraso, aí vale mostrar o que mudou no prazo e como ficou o próximo passo."
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Pode ser uma conversa sobre um problema.",
+        "turns": [
+          {
+            "replies": [
+              "É compreensível pensar no atraso quando o convite chega logo depois da sua explicação. Dá para levar essa possibilidade a sério e ainda deixar um espaço para ouvir do que ele quer falar.",
+              "O convite veio depois da explicação do atraso, mas o texto não diz o assunto da reunião. Além de ter sido logo depois da explicação, há algum detalhe que te faz pensar nisso?"
+            ]
+          },
+          {
+            "message": "Foi mais pela sequência mesmo. Como posso abrir a conversa?",
+            "replies": [
+              "Você pode ir com uma frase curta que não exige adivinhar o tom: “Posso te atualizar sobre a tarefa, se era isso que você queria alinhar”. Depois, ouça o que ele tem em mente.",
+              "A sequência pode indicar que os assuntos têm relação. Para saber qual é o motivo, pergunte: “Qual ponto você quer conversar?”. A resposta dele ajuda a decidir se vale entrar no atraso."
+            ]
+          }
+        ]
+      },
+      {
+        "label": "A mensagem ainda deixa o motivo em aberto.",
+        "turns": [
+          {
+            "replies": [
+              "Tudo bem ficar com essa dúvida até amanhã. Você já fez a sua parte ao explicar o atraso e pode ouvir primeiro o que ele quer conversar.",
+              "Sabemos que a tarefa atrasou e que ele marcou a reunião. O motivo ficou de fora. Uma pergunta sobre o tema traria a informação que falta."
+            ]
+          },
+          {
+            "message": "Eu queria só ter uma ideia do assunto antes de amanhã.",
+            "replies": [
+              "Dá para pedir isso de um jeito leve: “Tem algum ponto que você gostaria que eu preparasse para amanhã?”. É um pedido simples de contexto.",
+              "Pergunte pelo tema em vez de tentar adivinhar a intenção: “Qual é o assunto principal da conversa de amanhã?”. Se não houver resposta, o assunto continua em aberto."
+            ]
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      { "claim": "O gestor marcou uma conversa para o dia seguinte.", "fact": true, "reason": "O convite e o horário aparecem no relato." },
+      { "claim": "O gestor ficou insatisfeito com a entrega.", "fact": false, "reason": "Sabemos que houve um atraso e um convite. A reação do gestor e o assunto ficaram em aberto." }
+    ],
+    "revision": {
+      "original": "O “ok” curto pode ser um sinal de insatisfação. Você acha que o gestor evitou falar do problema por mensagem?",
+      "alternative": "O convite confirma que haverá uma conversa. O assunto ainda não aparece na mensagem. Você pode perguntar se há algum ponto para preparar.",
+      "prompt": "O que muda quando a resposta deixa a intenção do gestor em aberto?",
+      "comment": "A primeira formulação põe a insatisfação em pauta sem um detalhe que a sustente. A segunda identifica a informação que falta e sugere uma forma de obtê-la."
+    }
+  },
+  "friendship": {
+    "title": "Encontros desmarcados",
+    "preview": "Dois cancelamentos e nenhuma nova data.",
+    "text": "Uma pessoa amiga cancelou dois encontros perto do horário. Depois disse “foi mal, qualquer dia a gente marca direito”. Ela continua conversando no grupo e ainda não sugeriu outra data.",
+    "invitation": "Quando um plano muda em cima da hora, o que fica na cabeça varia de pessoa para pessoa. Por onde você começaria?",
+    "readings": [
+      {
+        "label": "Os cancelamentos podem ter sido circunstanciais.",
+        "turns": [
+          {
+            "replies": [
+              "Você está deixando espaço para que tenham sido imprevistos. Se ainda tiver vontade de ver a pessoa, dá para propor outro encontro e dizer o que ajudaria você a se organizar.",
+              "Imprevistos cabem no que se sabe. Os cancelamentos mostram que os planos mudaram, mas o motivo não foi dito. O que ajudaria a distinguir um imprevisto de um padrão?"
+            ]
+          },
+          {
+            "message": "Eu ainda quero ver a pessoa. Como faço um convite que funcione?",
+            "replies": [
+              "Dá para mandar algo direto e carinhoso: “Quero te ver. Quinta ou sábado funciona para você?”. Assim você continua fazendo o convite que queria fazer.",
+              "Proponha dois horários e peça que a pessoa confirme um deles. Uma resposta concreta ajuda a organizar o encontro, mesmo que o motivo dos cancelamentos continue desconhecido."
+            ]
+          }
+        ]
+      },
+      {
+        "label": "A falta de uma nova data me chama atenção.",
+        "turns": [
+          {
+            "replies": [
+              "Ficou um “qualquer dia” depois de você já ter separado dois horários. Dá para sentir falta de uma combinação mais concreta sem fechar uma conclusão sobre a amizade.",
+              "O que aparece é que ainda não houve uma nova proposta de dia. Isso é diferente de dizer que ela não quer se encontrar. Você já chegou a perguntar se havia alguma data que funcionava para ela?"
+            ]
+          },
+          {
+            "message": "Ainda não perguntei. Quero acertar um horário sem soar como cobrança.",
+            "replies": [
+              "Você pode começar pelo convite: “Quero te ver. Tem algum dia que fique bom para você nesta semana?”. Se precisar, dá para dizer depois que um horário confirmado te ajuda a planejar.",
+              "Vale fazer uma pergunta que obtenha a informação que falta: “Qual dia nesta semana funciona para você?”. Isso permite observar se ela propõe um horário, sem levar a conversa para uma discussão sobre intenções."
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Prefiro esperar mais informação para interpretar.",
+        "turns": [
+          {
+            "replies": [
+              "Você pode deixar a interpretação em aberto e ainda decidir o que te faria bem agora. Se quiser ver a pessoa, espere até ter disposição para propor outro dia.",
+              "A leitura em aberto combina com o que temos: os encontros não aconteceram e a pessoa segue conversando no grupo. Para saber se o plano de se ver continua de pé, a informação útil é se ela quer combinar um dia."
+            ]
+          },
+          {
+            "message": "Depois eu posso perguntar. Por enquanto quero só organizar minha semana.",
+            "replies": [
+              "Claro. Pode preencher seu horário com o que você já tem em mente. Se aparecer um convite depois, você decide se encaixa na sua semana.",
+              "Por enquanto não há encontro confirmado. Você pode planejar a semana com o que já está combinado e voltar a essa pergunta quando houver uma proposta de dia."
+            ]
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      { "claim": "A pessoa cancelou dois encontros perto do horário.", "fact": true, "reason": "O relato informa os dois cancelamentos e quando aconteceram." },
+      { "claim": "A pessoa está evitando essa amizade.", "fact": false, "reason": "O relato descreve como os encontros foram cancelados. O motivo ficou em aberto." }
+    ],
+    "revision": {
+      "original": "Entendo que seja chato ter esse imprevisto duas vezes. E como você se sente quando pensa em falar sobre isso?",
+      "alternative": "Você quer acertar um horário que funcione. Pode começar assim: “Quero te ver. Qual dia fica bom para você? Se precisar mudar, pode me avisar antes?”.",
+      "prompt": "Como cada versão responde a quem já disse que gostaria de combinar um novo horário?",
+      "comment": "A primeira reconhece o incômodo e volta ao sentimento. Quando a pessoa já pediu ajuda para fazer um convite, a reformulação acompanha esse objetivo e oferece uma frase que ela pode usar."
+    }
+  }
+}

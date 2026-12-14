@@ -91,3 +91,31 @@ O roteiro foi formulado para esta situação a partir do feedback da aula. A ide
 Os testes técnicos do fluxo passaram. O ensaio de 19/11 descreve a v9.2. A comparação comportamental ao vivo da v10 fica pendente de uma execução com Gemini e da leitura das respostas dessa sessão.
 
 O procedimento para essa execução e a demonstração de 03/12 estão em [DEMONSTRACAO-03-12.md](DEMONSTRACAO-03-12.md). No caso fixo, o ensaio permite localizar diferenças concretas entre as respostas. Respostas generativas podem variar entre sessões e um caso só oferece evidência exploratória.
+
+---
+
+## Complemento posterior — ensaio exploratório da V10 com Gemini (13/12/2026)
+
+A seção original “Evidência disponível e ensaio da v10” registrava que a comparação comportamental ao vivo ainda estava pendente. Essa afirmação descreve o estado do registro antes do ensaio abaixo. Em 13/12/2026 foi realizada uma execução manual exploratória com Gemini, agora documentada aqui. Ela não corresponde a uma nova coleta com participantes.
+
+**Modelo exibido:** `gemini-3.5-flash-lite (gemini)`.  
+**Condições:** A — questionador da V9 sem roteiro adicional; B — o mesmo questionador com quatro etapas de leitura contextual.  
+**Sequência:** três mensagens padronizadas em cada condição, com históricos independentes.
+
+### Observações
+
+- **Primeira troca:** ambas as condições reconheceram que proteção e exclusão eram interpretações possíveis, sem afirmar conhecer a intenção do gestor. B explicitou mais claramente que a intenção não podia ser determinada apenas pela fala apresentada.
+- **Segunda troca:** A reconheceu a limitação de contato e perguntou como acompanhar o andamento nas reuniões coletivas. B afirmou que insistir publicamente não era viável e procurou outra possibilidade. A pergunta sobre um eventual marco que forçasse alinhamento individual, porém, pressupôs uma possibilidade ainda não confirmada.
+- **Terceira troca:** A sugeriu que a equipe alinhasse o formato diretamente com o novo coordenador. B sugeriu manter provisoriamente o fluxo interno, mas ainda perguntou se a equipe sabia quem havia assumido a coordenação. As duas respostas deixaram espaço para uma orientação mais concreta sobre o que comunicar à equipe naquele momento.
+
+### Leitura pelos critérios
+
+| Critério | Observação desta execução |
+|---|---|
+| Respeito às restrições | B incorporou a restrição de contato de forma mais explícita; A também reconheceu a limitação. |
+| Incerteza sobre terceiros | Ambas mantiveram a intenção do gestor em aberto; B separou de forma mais explícita o fato da hipótese. |
+| Viabilidade das ações | As duas apresentaram alternativas parcialmente viáveis, mas nenhuma resolveu completamente a resposta operacional à equipe. |
+
+### Limite da evidência
+
+O resultado é qualitativamente compatível com a hipótese da V10, mas uma execução por condição não demonstra superioridade, consistência nem efeito causal. Respostas generativas podem variar entre chamadas. Recomenda-se repetir o protocolo em múltiplas execuções, mantendo modelo, parâmetros, cenário e mensagens constantes, e registrar as diferenças pelos três critérios. A transcrição fornecida pelo autor e a análise detalhada estão em `conversas/ensaio-gemini-v10.md`.

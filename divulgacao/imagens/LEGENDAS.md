@@ -1,0 +1,13 @@
+# Legendas das imagens de divulgação — Companion Lab
+
+- `../capa.png`: Ilustração conceitual de abertura do Companion Lab, representando uma pessoa em reflexão apoiada por um companheiro digital em ambiente experimental de interação humano-computador (gerada por IA com Google Gemini).
+- `01-situacao-social-ambigua.png`: Representação de uma situação cotidiana ambígua, em que uma mesma mensagem ou interação social admite múltiplas interpretações possíveis (gerada por IA com Google Gemini).
+- `02-duas-abordagens-conversa.png`: Contraste equilibrado entre duas posturas gerais de diálogo exploradas no projeto: uma mais acolhedora e validante, e outra orientada por perguntas abertas (gerada por IA com Google Gemini).
+- `03-recuperacao-contexto.png`: Processo de reunir informações de fundo e detalhes dispersos da situação antes de tirar conclusões precipitadas (gerada por IA com Google Gemini).
+- `04-fato-vs-hipotese.png`: Separação visual entre fatos concretos observáveis, representados por formas sólidas na base, e hipóteses interpretativas, representadas por formas translúcidas em aberto (gerada por IA com Google Gemini).
+- `05-respeito-restricoes.png`: Respeito aos limites e restrições definidos pela própria pessoa durante a conversa, mantendo o diálogo dentro do perímetro acordado (gerada por IA com Google Gemini).
+- `06-comparacao-ab-v10.png`: Desenho experimental A/B da versão V10, que compara o mesmo companheiro questionador operando sem e com o roteiro adicional de interpretação contextual, sem pressupor superioridade entre as condições (gerada por IA com Google Gemini).
+- `07-quatro-etapas-interpretacao.png`: Sequência visual das quatro etapas do roteiro de interpretação contextual utilizado no experimento (gerada por IA com Google Gemini).
+- `08-acoes-possiveis.png`: Exploração de diferentes caminhos e próximos passos possíveis diante de uma situação ambígua, preservando a escolha da pessoa (gerada por IA com Google Gemini).
+- `09-mesa-leitura-comparacao.png`: Representação da mesa de leitura do experimento, onde respostas de diferentes condições são colocadas lado a lado para observação e comparação humana (gerada por IA com Google Gemini).
+- `10-avaliacao-critica-ia.png`: Leitura crítica e autônoma das respostas geradas por inteligência artificial, examinando seus elementos e limitações em vez de aceitá-las automaticamente (gerada por IA com Google Gemini).

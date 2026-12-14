@@ -25,6 +25,21 @@ A pergunta inicial, registrada em `PROJETO.md`, foi:
 
 Desde o início, o projeto foi delimitado como exploratório. A intenção não era demonstrar que um estilo é universalmente melhor, nem estabelecer efeitos psicológicos gerais a partir de uma amostra pequena.
 
+
+### 2.1. Brainstorming, alternativas e definição do projeto — 29/09 a 20/10/2026
+
+A seleção curada `conversas/01-conversa-gpt-meio-semestre-curada.md` recupera a etapa anterior ao primeiro MVP. O ponto de partida foi o mapa de futuros do Movimento 2, especialmente a preocupação com concordância excessiva dos companheiros digitais, delegação da interpretação pessoal à IA e presença contínua desses sistemas no cotidiano.
+
+O brainstorming foi conversacional e iterativo. A conversa registra oito caminhos ou variações considerados e três propostas que chegaram a ser desenvolvidas: (1) validante × questionador, observando o ciclo usuário–IA; (2) companheiro proativo, integrado à rotina e potencialmente útil ou intrusivo; e (3) possível transferência de interpretações construídas com a IA para uma conversa humana posterior. A simulação de memória afetiva longa foi considerada vaga para o prazo; o reforço periódico de regras comportamentais foi incorporado como mecanismo possível para manter consistentes os estilos, e não como experimento independente.
+
+Em 15/10, o feedback do professor mudou o enquadramento: as propostas não deveriam ser apenas testes pontuais, mas um projeto computacional a ser desenvolvido ao longo do semestre. O autor propôs então transformar a primeira ideia em uma aplicação de companheiros digitais com diferentes estratégias relacionais, usando o teste com a turma como primeira utilização do sistema. O professor também sugeriu explorar o conceito de maneira aberta, incluindo como possibilidade o estudo de comportamentos inadequados ou de múltiplos agentes; essas extensões não foram incorporadas ao escopo desta versão.
+
+Na aula de 20/10, a orientação foi manter a pergunta sobre a tendência como eixo de desenvolvimento e começar pelo núcleo da interação, sem criar uma segunda aplicação apenas para dar aparência ao experimento. O Companion Lab foi então definido como aplicação web experimental com companheiros de estratégias diferentes. O primeiro MVP descrito na conversa incluiu interface de conversa, cenários fictícios, duas condições, ordem aleatória, medidas antes/depois, comparação final, registro JSONL e modo MOCK. A primeira descrição técnica citava uma integração com OpenAI; isso pertence ao estágio inicial do protótipo e não à configuração usada nos ensaios posteriores, que passou a utilizar Gemini.
+
+### 2.2. Preparação inicial do protótipo — 28/10/2026
+
+A conversa de 28/10 com o outro ChatGPT registra a configuração inicial para execução no Windows e a tentativa de usar Gemini na preparação do teste de 29/10. O autor relatou respostas lentas/incompletas e um bloqueio ao continuar a conversa. Em vez de aceitar apenas o aumento de tokens como explicação, pediu inspeção do fluxo da interface e do servidor, distinção entre fatos e hipóteses e testes transparentes. A conversa também contém uma avaliação do Gemini reproduzida pelo autor; esse trecho é evidência indireta, não a exportação integral da conversa Gemini.
+
 ## 3. Primeiro desenho e teste com a turma — 29/10/2026
 
 O protótipo foi organizado como uma aplicação web que apresenta cenários fictícios, registra uma leitura inicial, oferece duas conversas identificadas apenas como A e B, coleta avaliações e permite uma comparação final. A ordem de apresentação dos estilos é sorteada por sessão.
@@ -116,7 +131,7 @@ O uso de Gemini real depende de uma chave válida e da disponibilidade do modelo
 
 ## 7. Uso de IA no processo
 
-O registro do projeto identifica o **ChatGPT com Codex** como assistente usado no desenvolvimento para revisar código, iterar sobre instruções em português, propor alterações de interface, organizar registros e preparar apresentações. O **Gemini** é o modelo chamado pelo aplicativo para gerar as respostas dos companheiros durante os ensaios.
+O processo mobilizou ferramentas de IA em momentos e funções distintas. O outro ChatGPT (exportação “Entrevista para futurização”) apoiou o brainstorming, a formulação das três propostas, o enquadramento do projeto após o feedback do professor e a criação do primeiro MVP. O ChatGPT usado posteriormente nesta conta apoiou a depuração técnica, a evolução das versões, a implementação da V10 e a preparação da documentação. O **Gemini** foi usado como provedor do modelo conversacional no aplicativo; também há registros de avaliações do Gemini coladas pelo autor em conversas de ChatGPT. O **ChatGPT com Codex** foi utilizado na etapa posterior para revisar código, iterar sobre instruções, propor mudanças de interface, organizar os registros e preparar apresentações.
 
 O uso de IA foi distribuído por atividades:
 
@@ -129,6 +144,34 @@ O uso de IA foi distribuído por atividades:
 - produção de uma análise qualitativa do ensaio A/B com Gemini.
 
 Não se deve confundir o assistente usado para apoiar o desenvolvimento com o modelo que responde aos participantes no protótipo. Também não se deve atribuir a uma IA uma decisão experimental que foi tomada pelo autor após considerar o feedback e as limitações do projeto.
+
+### 7.1. Concepção e primeiro MVP com outro ChatGPT — 29/09 a 28/10
+
+A seleção `conversas/01-conversa-gpt-meio-semestre-curada.md` documenta a etapa de brainstorming, a avaliação de propostas, o feedback do professor em 15/10 e a definição do Companion Lab como projeto contínuo em 20/10. Essa fonte ajuda a explicar por que o trabalho passou de três ideias concorrentes para uma aplicação experimental em evolução. A exportação integral também continha uma atividade anterior de futurização; por isso, somente o trecho relativo ao Companion Lab foi curado.
+
+A conversa Gemini do início da cadeira foi mencionada pelo autor, mas sua exportação independente ainda não foi recebida nesta consolidação. Um trecho do Gemini reproduzido pelo autor na conversa de 28/10 é uma citação indireta e parcial, não a transcrição da conversa original.
+
+### 7.2. Organização da documentação e do repositório — dezembro
+
+As conversas “Organizar arquivos do GitHub” (0–3) foram usadas para interpretar o enunciado da entrega, preparar o pacote complementar, organizar as pastas e orientar os envios pelo navegador. Como não foi recebida uma exportação literal independente desses chats, seu conteúdo está resumido e identificado como síntese em `conversas/04-historico-organizacao-arquivos-github-sintese.md`. Essa etapa trata da organização documental e da publicação, não de uma nova alteração experimental no aplicativo.
+
+### 7.3. Evidências da conversa principal de desenvolvimento nesta conta — 28/10 a 01/12
+
+A exportação da conversa “Confirmação de problemas no servidor” foi recebida em 13/12 e curada para a pasta `conversas/02-conversa-principal-curada.md`. Ela documenta o processo em ordem cronológica e permite distinguir o que foi testado de forma simulada e o que foi executado com Gemini real.
+
+**Diagnóstico e correção inicial.** O primeiro diagnóstico identificou ausência de timeout no servidor, possível aceitação de solicitações duplicadas e problemas a investigar na interface. Quando o ZIP v2 e o patch foram fornecidos, a inspeção do front-end confirmou que o texto era apagado antes da resposta e não era restaurado após erro, além de permitir avançar uma rodada enquanto uma chamada estava pendente. A revisão preservou o texto até o sucesso, incluiu timeout e evitou duplicação em tentativas repetidas. Sete testes automatizados passaram com MOCK/API simulada e DOM simulado; a conversa explicitou que isso ainda não era chamada real nem validação visual em navegador.
+
+**Escolha do modelo com evidência.** O `gemini-3.8-flash` excedeu 60 segundos no teste mínimo de geração, embora a consulta autenticada do modelo respondesse HTTP 200. A geração mínima com `gemini-3.5-flash-lite` respondeu em 1,203 s (HTTP 200, `STOP`, texto `OK.`). O autor mudou a configuração com base nesse resultado e confirmou resposta completa no aplicativo. A escolha foi mantida em `low`; aumentar o nível de raciocínio do chat de desenvolvimento não alteraria a geração do Gemini no aplicativo.
+
+**Validação local e exportação.** O autor completou as duas rodadas de quatro mensagens, avaliações e tela final com Gemini real. Uma falha intermediária foi recuperada com nova tentativa; o CSV confirmou quatro pares de mensagens por rodada, avaliações, encerramento e tentativa malsucedida separada. Duas sessões anteriores com `gemini-3.8-flash` foram preservadas como testes incompletos, não misturadas à sessão concluída.
+
+**Segurança da publicação.** Durante o primeiro upload ao GitHub, a revisão da seleção identificou `.env` antes do commit. O upload foi cancelado e refeito com a extração limpa, sem `.env` nem dados de sessão. O autor também questionou a estrutura de um README que priorizava informações de suporte; a orientação foi revista e o README reorganizado para apresentar o projeto antes de instruções técnicas.
+
+**Feedback e evolução.** O teste de 29/10 levantou repetição e introdução de suspeitas não sustentadas, além de sugestões de personificação, interface mais cativante e clareza do propósito. A associação real entre A/B e os estilos foi conferida nos registros, pois a ordem era sorteada. Em 17–18/11, o autor questionou se as correções eram suficientes e pediu uma revisão mais abrangente; as versões posteriores incorporaram contexto autoral, instruções mais distintas, correções responsivas, home/nova sessão, exportação e melhoria da oficina.
+
+**V10.** O feedback do professor em 19/11 — recomendação de conversar com o gestor apesar da restrição explícita de contato — levou à pergunta contextual e à comparação A/B do mesmo questionador. Em 23/11, a IA relatou que o fluxo estava implementado e que a validação automatizada passou; em 01/12, a conferência reportou 15 testes aprovados com provedor simulado, mas reconheceu que o ensaio comportamental Gemini real e a publicação da V10 no GitHub ainda estavam pendentes naquela data.
+
+A curadoria exclui o conteúdo de `.env`, credenciais, caminhos locais completos e textos potencialmente pessoais usados durante os testes. Ela preserva falhas e limitações que são necessárias para explicar as decisões; não é uma transcrição integral.
 
 ## 8. O que foi aceito, adaptado ou não adotado
 
@@ -162,9 +205,9 @@ Os 15 testes automatizados não são 15 sessões com participantes. O provedor s
 - A aplicação depende de disponibilidade e limites externos da API Gemini; modo MOCK é um plano de teste da interface, não um substituto para ensaio comportamental.
 - O servidor mantém sessões ativas em memória; reinicialização interrompe sessões ainda abertas.
 - Os registros incluem texto livre e, por isso, exigem cuidado de privacidade mesmo quando há códigos em vez de nomes.
-- Há uma divergência documental antiga: `PROJETO.md` menciona até seis mensagens por condição, enquanto `ROTEIRO_TESTE.md` descreve no máximo quatro mensagens do participante. O roteiro V10 automatizado utiliza três mensagens fixas. Antes de alterar limites, a próxima IA deve conferir a lógica efetiva no código da versão entregue.
+- Há três referências de limite que correspondem a momentos/desenhos diferentes: a menção a seis mensagens em `PROJETO.md` era uma inconsistência antiga; o fluxo geral do experimento foi corrigido para quatro mensagens por rodada, conforme `ROTEIRO_TESTE.md`; a comparação V10 utiliza três mensagens fixas, como parte do protocolo controlado. Não tratar essas contagens como uma divergência de implementação ainda aberta.
 - A documentação original da V10 dizia que o ensaio com Gemini ainda estava pendente. Em 13/12 foi realizada uma execução manual exploratória e ela foi acrescentada ao registro; isso não equivale a uma nova coleta com participantes.
-- O handoff ainda precisa ser validado em uma conversa realmente nova, sem o contexto desta interação.
+- O `HANDOFF.md` foi preparado como documento de transferência, mas o autor optou por não executar o teste adicional em uma conversa nova. Não afirmar que a transferência foi validada empiricamente.
 
 ## 11. Resultado do processo
 
